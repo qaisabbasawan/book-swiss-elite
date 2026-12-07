@@ -1,0 +1,3 @@
+# Permanently redirect every request to the main booking page
+RewriteEngine On
+RewriteRule ^ https://swisselitetransfers.com/book-your-ride/ [R=301,L]

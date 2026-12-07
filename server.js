@@ -9,6 +9,13 @@ const app  = express();
 const PORT = process.env.PORT || 5000;
 const stripe = process.env.STRIPE_SECRET_KEY ? new Stripe(process.env.STRIPE_SECRET_KEY) : null;
 
+/* ── Permanent redirect: site has moved to the main domain ── */
+const REDIRECT_URL = 'https://swisselitetransfers.com/book-your-ride/';
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/')) return next(); // keep backend endpoints working
+  res.redirect(301, REDIRECT_URL);
+});
+
 app.use(express.json());
 
 /* ── Serve React build in production ─────────────────── */
